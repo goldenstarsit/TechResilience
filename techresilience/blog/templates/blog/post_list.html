@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechResilience - Blog</title>
+</head>
+<body>
+    <header>
+        <h1>TechResilience</h1>
+        <p>Explore IT expertise for the AI era.</p>
+    </header>
+
+    <main>
+        <h2>Latest Articles</h2>
+
+        {% for post in posts %}
+            <article>
+                <h3>{{ post.title }}</h3>
+                <p>{{ post.content|truncatewords:30 }}</p>
+                <small>By {{ post.author }}</small>
+            </article>
+        {% empty %}
+            <p>No articles published yet.</p>
+        {% endfor %}
+    </main>
+</body>
+</html>
