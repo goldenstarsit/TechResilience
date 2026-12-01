@@ -23,6 +23,11 @@ class Post(models.Model):
     )
 
     content = models.TextField()
+    featured_image = models.ImageField(
+        upload_to='articles/%Y/%m/',
+        blank=True,
+        null=True
+    )
 
     status = models.CharField(
         max_length=10,

@@ -8,6 +8,7 @@ class PostAdmin(admin.ModelAdmin):
         'title',
         'author',
         'status',
+        'featured_image',
         'created_at',
     )
 

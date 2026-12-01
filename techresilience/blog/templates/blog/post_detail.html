@@ -1,0 +1,38 @@
+
+{% extends 'blog/base.html' %}
+
+{% block title %}{{ post.title }} | TechResilience{% endblock %}
+
+{% block content %}
+<div class="container page-content">
+
+    <article class="article-card">
+        {% if post.featured_image %}
+        <img src="{{ post.featured_image.url }}"
+             alt="{{ post.title }}"
+             class="detail-featured-image">
+            {% endif %}
+        <h1 class="detail-title">
+            {{ post.title }}
+        </h1>
+
+        <p class="article-meta">
+            By {{ post.author }}
+            |
+            Published: {{ post.published_at|date:"F d, Y" }}
+        </p>
+
+        <hr>
+
+        <div class="article-content">
+            {{ post.content|linebreaks }}
+        </div>
+
+        <a href="{% url 'post_list' %}" class="back-link">
+            &larr; Back to Home
+        </a>
+
+    </article>
+
+</div>
+{% endblock %}
