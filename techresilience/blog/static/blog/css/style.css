@@ -74,6 +74,39 @@ body {
     color: #93c5fd;
 }
 
+
+.search-form {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.search-form input {
+    width: 220px;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 14px;
+    outline: none;
+}
+
+.search-form input:focus {
+    border-color: #60a5fa;
+}
+
+.search-form button {
+    padding: 10px 16px;
+    background: var(--primary);
+    color: var(--white);
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.search-form button:hover {
+    background: var(--primary-dark);
+}
 .page-content {
     padding: 65px 0;
     min-height: 65vh;
@@ -216,11 +249,68 @@ body {
     border-radius: 14px;
     margin-bottom: 30px;
 }
+
+.article-category {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.article-category a {
+    display: inline-block;
+    background: #dbeafe;
+    color: var(--primary-dark);
+    padding: 4px 12px;
+    border-radius: 20px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    transition: background 0.2s ease;
+}
+
+.article-category a:hover {
+    background: #bfdbfe;
+}
+
+.article-tags {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 18px;
+}
+
+.article-tags a {
+    display: inline-block;
+    background: var(--surface);
+    color: var(--text);
+    padding: 4px 11px;
+    margin: 3px 3px 3px 0;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.article-tags a:hover {
+    background: #dbeafe;
+    color: var(--primary-dark);
+}
 @media (max-width: 600px) {
     .header-content {
         flex-direction: column;
         align-items: flex-start;
         gap: 12px;
+    }
+
+        .search-form {
+        width: 100%;
+    }
+
+    .search-form input {
+        width: 100%;
+        min-width: 0;
+        flex: 1;
     }
 
     .logo {

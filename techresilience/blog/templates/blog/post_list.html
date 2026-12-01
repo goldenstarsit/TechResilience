@@ -6,7 +6,7 @@
 {% block content %}
 <div class="container page-content">
 
-    <h2 class="page-title">Latest Articles</h2>
+    <h2 class="page-title">{{ page_title|default:"Latest Articles" }}</h2>
 
     {% for post in posts %}
         <article class="article-card">
@@ -17,7 +17,21 @@
                      class="article-featured-image">
             </a>
             {% endif %}
+            {% if post.category %}
+            <p class="article-category">
+            Category:
+                <a href="{% url 'category_detail' post.category.slug %}">{{ post.category.name }}</a>
+            </p>
+            {% endif %}
 
+            {% if post.tags.all %}
+            <p class="article-tags">
+            Tags:
+            {% for tag in post.tags.all %}
+                <a href="{% url 'tag_detail' tag.slug %}">{{ tag.name }}</a>{% if not forloop.last %}, {% endif %}
+            {% endfor %}
+            </p>
+            {% endif %}
             <h3 class="article-title">
                 <a href="{% url 'post_detail' post.slug %}">
                     {{ post.title }}

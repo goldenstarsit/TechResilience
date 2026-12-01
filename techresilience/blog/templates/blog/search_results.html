@@ -1,0 +1,54 @@
+{% extends 'blog/base.html' %}
+
+{% block title %}Search Results | TechResilience{% endblock %}
+
+{% block content %}
+<div class="container page-content">
+
+    <h2 class="page-title">
+        Search Results
+    </h2>
+
+    {% if query %}
+        <p class="article-meta">
+            Results for: <strong>{{ query }}</strong>
+        </p>
+    {% endif %}
+
+    {% for post in posts %}
+        <article class="article-card">
+
+            {% if post.featured_image %}
+            <a href="{% url 'post_detail' post.slug %}">
+                <img src="{{ post.featured_image.url }}"
+                     alt="{{ post.title }}"
+                     class="article-featured-image">
+            </a>
+            {% endif %}
+
+            <h3 class="article-title">
+                <a href="{% url 'post_detail' post.slug %}">
+                    {{ post.title }}
+                </a>
+            </h3>
+
+            <p class="article-excerpt">
+                {{ post.content|truncatewords:30 }}
+            </p>
+
+            <p class="article-meta">
+                By {{ post.author }}
+            </p>
+
+            <a href="{% url 'post_detail' post.slug %}" class="read-more">
+                Read More
+            </a>
+
+        </article>
+
+    {% empty %}
+        <p>No articles found.</p>
+    {% endfor %}
+
+</div>
+{% endblock %}

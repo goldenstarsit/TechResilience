@@ -13,10 +13,20 @@
         </div>
 
         <nav>
-            <a href="{% url 'post_list' %}" class="nav-link">
-                Home
-            </a>
-        </nav>
+    <a href="{% url 'post_list' %}" class="nav-link">
+        Home
+    </a>
+
+    <form action="{% url 'search_posts' %}" method="get" class="search-form">
+        <input
+            type="search"
+            name="q"
+            placeholder="Search articles..."
+            required
+        >
+        <button type="submit">Search</button>
+    </form>
+</nav>
 
     </div>
 </header>
