@@ -1,15 +1,100 @@
 
 {% extends 'blog/base.html' %}
-
-{% block title %}{{ post.title }} | TechResilience{% endblock %}
-
+{% load blog_extras %}
+{% block title %}{{ post.seo_title|default:post.title }} | TechResilience{% endblock %}
+{% block og_type %}article{% endblock %}
+{% block og_title %}{{ post.title }}{% endblock %}
+{% block meta_description %}{{ post.meta_description|default:post.content|striptags|truncatechars:160 }}{% endblock %}
+{% block og_description %}{{ post.meta_description|default:post.content|striptags|truncatechars:160 }}{% endblock %}
+{% block og_image %}
+{% if post.featured_image %}
+<meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{{ post.featured_image.url }}">
+{% endif %}
+{% endblock %}
+{% block extra_head %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "{{ post.title|escapejs }}",
+  "description": "{{ post.meta_description|default:post.content|striptags|truncatechars:160|escapejs }}",
+  "author": {
+    "@type": "Person",
+    "name": "{{ post.author|escapejs }}"
+  },
+  "datePublished": "{{ post.published_at|date:'c' }}",
+  "dateModified": "{{ post.updated_at|date:'c' }}",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "{{ request.build_absolute_uri|escapejs }}"
+  },
+  {% if post.featured_image %}
+  "image": "{{ request.scheme }}://{{ request.get_host }}{{ post.featured_image.url|escapejs }}",
+  {% endif %}
+  "publisher": {
+    "@type": "Organization",
+    "name": "TechResilience"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "{{ request.scheme }}://{{ request.get_host }}{% url 'post_list' %}"
+    }
+    {% if post.category %}
+    ,
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "{{ post.category.name|escapejs }}",
+      "item": "{{ request.scheme }}://{{ request.get_host }}{% url 'category_detail' post.category.slug %}"
+    }
+    ,
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "{{ post.title|escapejs }}",
+      "item": "{{ request.build_absolute_uri|escapejs }}"
+    }
+    {% else %}
+    ,
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "{{ post.title|escapejs }}",
+      "item": "{{ request.build_absolute_uri|escapejs }}"
+    }
+    {% endif %}
+  ]
+}
+</script>
+{% endblock %}
 {% block content %}
 <div class="container page-content">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="{% url 'post_list' %}">Home</a>
 
+        {% if post.category %}
+        &gt;
+            <a href="{% url 'category_detail' post.category.slug %}">
+            {{ post.category.name }}
+            </a>
+            {% endif %}
+
+            &gt;
+            <span>{{ post.title }}</span>
+    </nav>
     <article class="article-card">
         {% if post.featured_image %}
         <img src="{{ post.featured_image.url }}"
-             alt="{{ post.title }}"
+             alt="{{ post.featured_image_alt|default:post.title }}"
              class="detail-featured-image">
             {% endif %}
         <h1 class="detail-title">
@@ -39,7 +124,7 @@
         <hr>
 
         <div class="article-content">
-            {{ post.content|linebreaks }}
+            {{ post.content|safe_content }}
         </div>
 
         <a href="{% url 'post_list' %}" class="back-link">
@@ -47,6 +132,39 @@
         </a>
 
     </article>
+        {% if related_posts %}
+    <section class="related-articles">
 
+        <h2 class="page-title">Related Articles</h2>
+
+        <div class="related-articles-grid">
+
+            {% for related in related_posts %}
+            <article class="article-card">
+
+                {% if related.featured_image %}
+                <a href="{% url 'post_detail' related.slug %}">
+                    <img src="{{ related.featured_image.url }}"
+                         alt="{{ related.featured_image_alt|default:related.title }}"
+                         class="article-featured-image">
+                </a>
+                {% endif %}
+
+                <h3 class="article-title">
+                    <a href="{% url 'post_detail' related.slug %}">
+                        {{ related.title }}
+                    </a>
+                </h3>
+
+                <a href="{% url 'post_detail' related.slug %}" class="read-more">
+                    Read More
+                </a>
+
+            </article>
+            {% endfor %}
+
+        </div>
+    </section>
+    {% endif %}
 </div>
 {% endblock %}

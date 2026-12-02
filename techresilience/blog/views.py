@@ -2,6 +2,7 @@ from django.shortcuts import render, get_object_or_404
 from django.db.models import Q
 from .models import Post, Category, Tag
 from django.core.paginator import Paginator
+from django.http import HttpResponse
 
 def post_list(request):
     posts = Post.objects.filter(status='published')
@@ -19,9 +20,27 @@ def post_detail(request, slug):
         slug=slug,
         status='published'
     )
+    related_posts = Post.objects.filter(
+        status='published'
+    ).exclude(pk=post.pk)
 
+    if post.category or post.tags.exists():
+        related_filter = Q()
+
+        if post.category:
+            related_filter |= Q(category=post.category)
+
+        if post.tags.exists():
+            related_filter |= Q(tags__in=post.tags.all())
+
+        related_posts = related_posts.filter(
+            related_filter
+        ).distinct()[:3]
+    else:
+        related_posts = Post.objects.none()
     return render(request, 'blog/post_detail.html', {
-        'post': post
+        'post': post,
+        'related_posts': related_posts,
     })
 
 
@@ -78,3 +97,12 @@ def paginate_posts(request, posts):
     paginator = Paginator(posts, 10)
     page_number = request.GET.get('page')
     return paginator.get_page(page_number)
+
+
+def robots_txt(request):
+    content = (
+        "User-agent: *\n"
+        "Allow: /\n"
+        "Sitemap: http://127.0.0.1:8000/sitemap.xml\n"
+    )
+    return HttpResponse(content, content_type="text/plain")

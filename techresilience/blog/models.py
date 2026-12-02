@@ -10,7 +10,11 @@ class Post(models.Model):
     ]
 
     title = models.CharField(max_length=200)
-
+    seo_title = models.CharField(
+        max_length=70,
+        blank=True,
+        help_text='SEO title (maximum 70 characters).'
+    )
     slug = models.SlugField(
         max_length=200,
         unique=True
@@ -23,10 +27,20 @@ class Post(models.Model):
     )
 
     content = models.TextField()
+    meta_description = models.CharField(
+        max_length=160,
+        blank=True,
+        help_text='SEO description (maximum 160 characters).'
+    )
     featured_image = models.ImageField(
         upload_to='articles/%Y/%m/',
         blank=True,
         null=True
+    )
+    featured_image_alt = models.CharField(
+        max_length=250,
+        blank=True,
+        help_text='Descriptive alt text for the featured image.'
     )
     category = models.ForeignKey(
         'Category',
@@ -61,7 +75,9 @@ class Post(models.Model):
 
     def __str__(self):
         return self.title
-
+    def get_absolute_url(self):
+        from django.urls import reverse
+        return reverse('post_detail', kwargs={'slug': self.slug})
 
 class Category(models.Model):
     name = models.CharField(max_length=100, unique=True)

@@ -1,5 +1,5 @@
 {% extends 'blog/base.html' %}
-
+{% load blog_extras %}
 {% block title %}Search Results | TechResilience{% endblock %}
 
 {% block content %}
@@ -21,7 +21,7 @@
             {% if post.featured_image %}
             <a href="{% url 'post_detail' post.slug %}">
                 <img src="{{ post.featured_image.url }}"
-                     alt="{{ post.title }}"
+                     alt="{{ post.featured_image_alt|default:post.title }}"
                      class="article-featured-image">
             </a>
             {% endif %}
@@ -33,7 +33,7 @@
             </h3>
 
             <p class="article-excerpt">
-                {{ post.content|truncatewords:30 }}
+                {{ post.content|plain_content|truncatewords:30 }}
             </p>
 
             <p class="article-meta">

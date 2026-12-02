@@ -326,6 +326,21 @@ body {
     font-size: 14px;
     font-weight: 600;
 }
+
+/* Related Articles */
+.related-articles {
+    margin-top: 50px;
+}
+
+.related-articles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+}
+
+.related-articles .article-card {
+    margin-bottom: 0;
+}
 @media (max-width: 600px) {
     .header-content {
         flex-direction: column;

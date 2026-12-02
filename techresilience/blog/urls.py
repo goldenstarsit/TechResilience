@@ -7,4 +7,5 @@ urlpatterns = [
     path('article/<slug:slug>/', views.post_detail, name='post_detail'),
     path('category/<slug:slug>/', views.category_detail, name='category_detail'),
     path('tag/<slug:slug>/', views.tag_detail, name='tag_detail'),
+    path('robots.txt', views.robots_txt, name='robots_txt'),
 ]
