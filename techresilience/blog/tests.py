@@ -530,3 +530,27 @@ class CSPHeaderTests(TestCase):
         self.assertIn("style-src 'self'", csp)
         self.assertIn("object-src 'none'", csp)
         self.assertIn("frame-ancestors 'none'", csp)
+
+
+class HTTPSecurityHeadersTests(TestCase):
+
+    def test_x_frame_options_is_deny(self):
+        response = self.client.get('/')
+        self.assertEqual(
+            response.headers.get('X-Frame-Options'),
+            'DENY'
+        )
+
+    def test_x_content_type_options_is_nosniff(self):
+        response = self.client.get('/')
+        self.assertEqual(
+            response.headers.get('X-Content-Type-Options'),
+            'nosniff'
+        )
+
+    def test_referrer_policy_is_same_origin(self):
+        response = self.client.get('/')
+        self.assertEqual(
+            response.headers.get('Referrer-Policy'),
+            'same-origin'
+        )
