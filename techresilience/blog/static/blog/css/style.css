@@ -341,6 +341,58 @@ body {
 .related-articles .article-card {
     margin-bottom: 0;
 }
+
+/* TechResilience Brand Logo */
+.brand-link {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-decoration: none;
+}
+
+.site-logo {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.brand-text {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.brand-text .logo {
+    display: block;
+}
+
+.brand-text .tagline {
+    display: block;
+    margin: 0;
+}
+
+/* Header Navigation Spacing */
+.site-header nav {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.site-header nav .nav-link {
+    white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+    .site-logo {
+        width: 90.625px;
+        height: 90.625px;
+    }
+
+    .brand-link {
+        gap: 10px;
+    }
+}
 @media (max-width: 600px) {
     .header-content {
         flex-direction: column;
@@ -391,5 +443,133 @@ body {
 
     .site-footer {
         padding: 25px 0;
+    }
+}
+
+/* Center title vertically with logo */
+.brand-link {
+    align-items: center;
+}
+
+.brand-text {
+    justify-content: center;
+}
+
+/* Responsive Header Navigation */
+.site-header nav {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: nowrap;
+    gap: 20px;
+}
+
+.site-header nav .nav-link {
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+    .header-content {
+        align-items: stretch;
+    }
+
+    .site-header nav {
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        column-gap: 14px;
+        row-gap: 16px;
+    }
+
+    .site-header nav .nav-link {
+        font-size: 14px;
+    }
+
+    .site-header nav .search-form {
+        flex: 0 0 100%;
+        width: 100%;
+    }
+
+    .site-header nav .search-form input {
+        flex: 1;
+        min-width: 0;
+    }
+}
+
+/* Evenly distribute mobile navigation links */
+@media (max-width: 600px) {
+    .site-header nav {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        width: 100%;
+        column-gap: 0;
+        row-gap: 16px;
+    }
+
+    .site-header nav .nav-link {
+        text-align: center;
+        font-size: 13px;
+    }
+
+    .site-header nav .search-form {
+        grid-column: 1 / -1;
+        width: 100%;
+    }
+}
+
+/* Align mobile navigation with search bar edges */
+@media (max-width: 600px) {
+    .site-header nav {
+        grid-template-columns: repeat(4, 1fr);
+        width: 100%;
+        gap: 0;
+    }
+
+    .site-header nav .nav-link:first-of-type {
+        text-align: left;
+    }
+
+    .site-header nav .nav-link:last-of-type {
+        text-align: right;
+    }
+
+    .site-header nav .search-form {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
+
+/* Equal spacing and edge alignment for mobile navigation */
+@media (max-width: 600px) {
+    .site-header nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+        column-gap: 0;
+        row-gap: 16px;
+    }
+
+    .site-header nav .nav-link {
+        flex: 0 0 auto;
+        text-align: center;
+        font-size: 13px;
+    }
+
+    .site-header nav .nav-link:first-of-type {
+        text-align: left;
+    }
+
+    .site-header nav .nav-link:last-of-type {
+        text-align: right;
+    }
+
+    .site-header nav .search-form {
+        flex: 0 0 100%;
+        width: 100%;
+        box-sizing: border-box;
     }
 }

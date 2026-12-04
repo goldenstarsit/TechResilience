@@ -10,6 +10,7 @@ class PostAdmin(admin.ModelAdmin):
         'category',
         'status',
         'featured_image',
+        'scheduled_at',
         'created_at',
         'display_tags',
     )
@@ -19,6 +20,7 @@ class PostAdmin(admin.ModelAdmin):
         'category',
         'tags',
         'created_at',
+        'scheduled_at',
     )
 
     search_fields = (

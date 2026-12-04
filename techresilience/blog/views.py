@@ -14,6 +14,22 @@ def post_list(request):
     })
 
 
+def articles(request):
+    return post_list(request)
+
+
+def about(request):
+    return render(request, 'blog/about.html', {
+        'page_title': 'About Us',
+    })
+
+
+def contact(request):
+    return render(request, 'blog/contact.html', {
+        'page_title': 'Contact Us',
+    })
+
+
 def post_detail(request, slug):
     post = get_object_or_404(
         Post,

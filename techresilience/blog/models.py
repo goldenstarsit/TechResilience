@@ -69,7 +69,11 @@ class Post(models.Model):
         null=True,
         blank=True
     )
-
+    scheduled_at = models.DateTimeField(
+        null=True,
+        blank=True,
+        help_text='Date and time when this article should be automatically published.'
+    )
     class Meta:
         ordering = ['-created_at']
 

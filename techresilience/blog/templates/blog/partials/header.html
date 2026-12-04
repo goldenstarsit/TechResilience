@@ -1,32 +1,40 @@
+{% load static %}
 
 <header class="site-header">
     <div class="container header-content">
 
-        <div>
-            <a href="{% url 'post_list' %}" class="logo">
-                TechResilience
+        <div class="brand">
+            <a href="{% url 'post_list' %}" class="brand-link">
+                <img
+                    src="{% static 'blog/images/techresilience-logo.png' %}"
+                    alt="TechResilience IT Logo"
+                    class="site-logo"
+                >
+                <span class="brand-text">
+                    <span class="logo">TechResilience IT</span>
+                    <span class="tagline">
+                        Explore IT expertise for the AI era.
+                    </span>
+                </span>
             </a>
-
-            <p class="tagline">
-                Explore IT expertise for the AI era.
-            </p>
         </div>
 
         <nav>
-    <a href="{% url 'post_list' %}" class="nav-link">
-        Home
-    </a>
+            <a href="{% url 'post_list' %}" class="nav-link">Home</a>
+            <a href="{% url 'articles' %}" class="nav-link">Articles</a>
+            <a href="{% url 'about' %}" class="nav-link">About Us</a>
+            <a href="{% url 'contact' %}" class="nav-link">Contact Us</a>
 
-    <form action="{% url 'search_posts' %}" method="get" class="search-form">
-        <input
-            type="search"
-            name="q"
-            placeholder="Search articles..."
-            required
-        >
-        <button type="submit">Search</button>
-    </form>
-</nav>
+            <form action="{% url 'search_posts' %}" method="get" class="search-form">
+                <input
+                    type="search"
+                    name="q"
+                    placeholder="Search articles..."
+                    required
+                >
+                <button type="submit">Search</button>
+            </form>
+        </nav>
 
     </div>
 </header>

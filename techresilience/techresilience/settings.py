@@ -44,6 +44,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'django.contrib.sitemaps',
     'blog',
+    'core.apps.CoreConfig',
 ]
 
 MIDDLEWARE = [
