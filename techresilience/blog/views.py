@@ -72,6 +72,7 @@ def category_detail(request, slug):
         'posts': page_obj,
         'page_obj': page_obj,
         'page_title': category.name,
+        'category': category,
     })
 
 

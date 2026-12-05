@@ -1,6 +1,7 @@
 from django.test import TestCase
 from django.contrib.auth import get_user_model
 from .models import Post, Category, Tag
+from .admin import CategoryAdminForm, TagAdminForm
 
 
 User = get_user_model()
@@ -191,6 +192,22 @@ class CategoryViewTests(TestCase):
             '/category/artificial-intelligence/'
         )
         self.assertNotContains(response, 'Draft AI Article')
+
+    def test_category_page_displays_description(self):
+        self.category.description = (
+            'Explore Artificial Intelligence articles and insights.'
+        )
+        self.category.save(update_fields=['description'])
+
+        response = self.client.get(
+            '/category/artificial-intelligence/'
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(
+            response,
+            'Explore Artificial Intelligence articles and insights.'
+        )
 
     def test_invalid_category_returns_404(self):
         response = self.client.get('/category/invalid-category/')
@@ -554,3 +571,113 @@ class HTTPSecurityHeadersTests(TestCase):
             response.headers.get('Referrer-Policy'),
             'same-origin'
         )
+
+class PostCategoryTagRelationshipTests(TestCase):
+
+    def setUp(self):
+        self.author = User.objects.create_user(
+            username='relationshiptestuser',
+            password='testpassword123'
+        )
+        self.category = Category.objects.create(
+            name='Artificial Intelligence',
+            slug='artificial-intelligence'
+        )
+        self.tag_one = Tag.objects.create(
+            name='Python',
+            slug='python'
+        )
+        self.tag_two = Tag.objects.create(
+            name='Django',
+            slug='django'
+        )
+        self.post = Post.objects.create(
+            title='Relationship Test Article',
+            slug='relationship-test-article',
+            author=self.author,
+            content='Relationship test content.',
+            category=self.category
+        )
+
+    def test_post_category_relationship(self):
+        self.assertEqual(self.post.category, self.category)
+        self.assertIn(self.post, self.category.posts.all())
+
+    def test_post_multiple_tags_relationship(self):
+        self.post.tags.add(self.tag_one, self.tag_two)
+        self.assertEqual(self.post.tags.count(), 2)
+        self.assertIn(self.post, self.tag_one.posts.all())
+        self.assertIn(self.post, self.tag_two.posts.all())
+
+
+class CategoryAdminFormTests(TestCase):
+
+    def setUp(self):
+        self.category = Category.objects.create(
+            name='Artificial Intelligence',
+            slug='artificial-intelligence'
+        )
+
+    def test_duplicate_name_case_insensitive_is_rejected(self):
+        form = CategoryAdminForm(data={
+            'name': 'ARTIFICIAL INTELLIGENCE',
+            'slug': 'new-category',
+            'description': ''
+        })
+        self.assertFalse(form.is_valid())
+        self.assertIn('name', form.errors)
+
+    def test_duplicate_slug_case_insensitive_is_rejected(self):
+        form = CategoryAdminForm(data={
+            'name': 'Machine Learning',
+            'slug': 'ARTIFICIAL-INTELLIGENCE',
+            'description': ''
+        })
+        self.assertFalse(form.is_valid())
+        self.assertIn('slug', form.errors)
+
+    def test_existing_category_can_be_edited_without_duplicate_error(self):
+        form = CategoryAdminForm(
+            data={
+                'name': self.category.name,
+                'slug': self.category.slug,
+                'description': ''
+            },
+            instance=self.category
+        )
+        self.assertTrue(form.is_valid(), form.errors)
+
+
+class TagAdminFormTests(TestCase):
+
+    def setUp(self):
+        self.tag = Tag.objects.create(
+            name='Python',
+            slug='python'
+        )
+
+    def test_duplicate_name_case_insensitive_is_rejected(self):
+        form = TagAdminForm(data={
+            'name': 'PYTHON',
+            'slug': 'new-tag'
+        })
+        self.assertFalse(form.is_valid())
+        self.assertIn('name', form.errors)
+
+    def test_duplicate_slug_case_insensitive_is_rejected(self):
+        form = TagAdminForm(data={
+            'name': 'Django',
+            'slug': 'PYTHON'
+        })
+        self.assertFalse(form.is_valid())
+        self.assertIn('slug', form.errors)
+
+    def test_existing_tag_can_be_edited_without_duplicate_error(self):
+        form = TagAdminForm(
+            data={
+                'name': self.tag.name,
+                'slug': self.tag.slug
+            },
+            instance=self.tag
+        )
+        self.assertTrue(form.is_valid(), form.errors)

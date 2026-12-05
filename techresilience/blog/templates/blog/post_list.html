@@ -1,12 +1,17 @@
 
 {% extends 'blog/base.html' %}
 {% load blog_extras %}
-{% block title %}Latest Articles | TechResilience{% endblock %}
+{% block title %}{{ page_title|default:"Latest Articles" }} | TechResilience{% endblock %}
 
 {% block content %}
 <div class="container page-content">
 
-    <h2 class="page-title">{{ page_title|default:"Latest Articles" }}</h2>
+    {% if category and category.description %}
+        <div class="category-description">
+            {{ category.description|linebreaks }}
+        </div>
+    {% endif %}
+
 
     {% for post in posts %}
         <article class="article-card">

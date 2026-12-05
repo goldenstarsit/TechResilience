@@ -1,6 +1,6 @@
 from django.conf import settings
 from django.db import models
-
+from django.db.models.functions import Lower
 
 class Post(models.Model):
 
@@ -91,10 +91,19 @@ class Category(models.Model):
     class Meta:
         verbose_name_plural = 'Categories'
         ordering = ['name']
+        constraints = [
+            models.UniqueConstraint(
+                Lower('name'),
+                name='unique_category_name_ci'
+            ),
+            models.UniqueConstraint(
+                Lower('slug'),
+                name='unique_category_slug_ci'
+            ),
+        ]
 
     def __str__(self):
         return self.name
-
 
 class Tag(models.Model):
     name = models.CharField(max_length=50, unique=True)
@@ -102,6 +111,16 @@ class Tag(models.Model):
 
     class Meta:
         ordering = ['name']
+        constraints = [
+            models.UniqueConstraint(
+                Lower('name'),
+                name='unique_tag_name_ci'
+            ),
+            models.UniqueConstraint(
+                Lower('slug'),
+                name='unique_tag_slug_ci'
+            ),
+        ]
 
     def __str__(self):
         return self.name
